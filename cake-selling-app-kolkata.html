@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kolkata Cake Cart | Fresh Cakes Delivered</title>
+  <meta name="description" content="Order fresh cakes online in Kolkata. Same-day delivery, custom birthday cakes, and eggless options available." />
+  <style>
+    :root {
+      --primary: #d72660;
+      --secondary: #ff6f91;
+      --accent: #ffd166;
+      --dark: #2b2d42;
+      --light: #fff9fb;
+      --success: #2a9d8f;
+      --shadow: 0 10px 24px rgba(43, 45, 66, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(180deg, #fff9fb, #fff2f6);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      background: rgba(255, 249, 251, 0.92);
+      z-index: 10;
+      border-bottom: 1px solid rgba(215, 38, 96, 0.15);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+
+    .brand span {
+      color: var(--dark);
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--dark);
+      margin-left: 0.75rem;
+      font-weight: 600;
+    }
+
+    .hero {
+      padding: 4rem 0 2.5rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(255, 111, 145, 0.16);
+      color: var(--primary);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.18;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero p {
+      max-width: 56ch;
+      margin-bottom: 1.2rem;
+      color: #3f4258;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      text-decoration: none;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0.75rem 1.05rem;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: white;
+      border: 1px solid rgba(43, 45, 66, 0.14);
+      color: var(--dark);
+    }
+
+    .hero-card {
+      background: white;
+      padding: 1rem;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(215, 38, 96, 0.12);
+    }
+
+    .hero-card img {
+      width: 100%;
+      border-radius: 12px;
+      object-fit: cover;
+      height: 280px;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-card .price {
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    section {
+      padding: 2.2rem 0;
+    }
+
+    .section-title {
+      margin-bottom: 1rem;
+      font-size: 1.6rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid rgba(43, 45, 66, 0.1);
+    }
+
+    .card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 0.9rem;
+    }
+
+    .card h3 {
+      margin-bottom: 0.2rem;
+      font-size: 1.05rem;
+    }
+
+    .meta {
+      color: #5d6078;
+      font-size: 0.92rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+
+    .price-row button {
+      border: none;
+      background: var(--accent);
+      color: #3f2f00;
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.9rem;
+    }
+
+    .feature {
+      background: white;
+      border-radius: 12px;
+      border: 1px solid rgba(43, 45, 66, 0.1);
+      padding: 0.9rem;
+      text-align: center;
+    }
+
+    .feature strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 0.1rem;
+    }
+
+    .contact {
+      background: #2b2d42;
+      color: white;
+      border-radius: 16px;
+      padding: 1rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.9rem;
+      padding: 1.3rem 0 2rem;
+      color: #5d6078;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .features {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .grid,
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">Kolkata <span>Cake Cart</span></div>
+      <nav>
+        <a href="#cakes">Cakes</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#order">Order</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="order">
+      <div>
+        <div class="tag">Same-Day Delivery in Kolkata</div>
+        <h1>Fresh & Designer Cakes Delivered to Your Doorstep</h1>
+        <p>
+          Celebrate birthdays, anniversaries, and special moments with handcrafted cakes made daily by local bakers in Kolkata.
+          Choose from eggless, chocolate, fruit, and custom photo cake options.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#cakes">Order Now</a>
+          <a class="btn btn-secondary" href="tel:+918902702300">Call +91 89027 02300</a>
+        </div>
+      </div>
+      <article class="hero-card">
+        <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=900&q=80" alt="Chocolate cake with berries" />
+        <h2>Best Seller: Belgian Chocolate Truffle</h2>
+        <p>Rich, moist, and loved across South Kolkata neighborhoods.</p>
+        <p class="price">Starting at ₹699</p>
+      </article>
+    </section>
+
+    <section id="cakes">
+      <h2 class="section-title">Popular Cakes in Kolkata</h2>
+      <div class="grid">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=80" alt="Red velvet cake" />
+          <div class="card-content">
+            <h3>Classic Red Velvet</h3>
+            <p class="meta">1kg • Eggless option available</p>
+            <div class="price-row"><span>₹849</span><button>Add</button></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80" alt="Vanilla fruit cake" />
+          <div class="card-content">
+            <h3>Fresh Fruit Vanilla</h3>
+            <p class="meta">1kg • Light & creamy</p>
+            <div class="price-row"><span>₹799</span><button>Add</button></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=900&q=80" alt="Photo birthday cake" />
+          <div class="card-content">
+            <h3>Custom Photo Cake</h3>
+            <p class="meta">1kg • Personalized design</p>
+            <div class="price-row"><span>₹999</span><button>Add</button></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="why-us">
+      <h2 class="section-title">Why Customers Choose Us</h2>
+      <div class="features">
+        <div class="feature"><strong>90 mins</strong>Express delivery zones</div>
+        <div class="feature"><strong>100%</strong>Freshly baked every day</div>
+        <div class="feature"><strong>Eggless</strong>Wide variety available</div>
+        <div class="feature"><strong>24/7</strong>WhatsApp order support</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="contact">
+        <div>
+          <h2>Need a custom cake for today?</h2>
+          <p>Share your idea and get a quick quote in 10 minutes.</p>
+        </div>
+        <a class="btn btn-primary" href="https://wa.me/918902702300">Book Order on WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Kolkata Cake Cart • Serving Salt Lake, Howrah, Park Street, New Town & more.
+  </footer>
+</body>
+</html>
